@@ -1,0 +1,35 @@
+
+name: Build iOS App
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: xcodebuild -version
+
+      - name: Build iOS App
+        run: |
+          xcodebuild \
+            -project CHETSkinManager.xcodeproj \
+            -scheme CHETSkinManager \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: CHET-SKIN-MANAGER
+          path: build/Build/Products/Release-iphoneos/CHETSkinManager.app
